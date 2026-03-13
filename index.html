@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:sans-serif;
+}
+
+/* PIN PAGE */
+
+#pinPage{
+
+position:absolute;
+width:100%;
+height:100vh;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+background-image:
+url("zfoto1.jpeg"),
+url("zfoto2.jpeg"),
+url("zfoto3.jpeg");
+
+background-size:33.3% 100%;
+background-position:left center,center center,right center;
+background-repeat:no-repeat;
+
+color:white;
+text-align:center;
+
+z-index:10;
+
+}
+
+.pinDisplay{
+font-size:34px;
+letter-spacing:12px;
+margin:25px;
+font-weight:bold;
+}
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,90px);
+gap:18px;
+}
+
+.key{
+background:white;
+color:#ff4da6;
+font-size:24px;
+font-weight:bold;
+border-radius:25px;
+height:80px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+
+cursor:pointer;
+transition:0.15s;
+}
+
+.key:active{
+transform:scale(0.9);
+}
+
+.key span{
+font-size:14px;
+}
+
+/* SLIDER */
+
+#slider{
+position:absolute;
+top:0;
+left:0;
+width:300%;
+height:100vh;
+display:flex;
+transition:transform 0.8s ease;
+}
+
+/* PAGE */
+
+.page{
+width:100vw;
+height:100vh;
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+color:white;
+font-size:28px;
+
+text-align:center;
+padding:40px;
+position:relative;
+}
+
+/* TEXT CARD */
+
+.card{
+background:rgba(0,0,0,0.45);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(6px);
+max-width:500px;
+}
+
+/* RAIN */
+
+.rain{
+position:absolute;
+width:2px;
+height:15px;
+background:white;
+opacity:0.6;
+animation:rainFall 0.6s linear infinite;
+}
+
+@keyframes rainFall{
+to{transform:translateY(100vh);}
+}
+
+/* CLOUD */
+
+.cloud{
+position:absolute;
+font-size:90px;
+top:80px;
+left:-200px;
+animation:cloudMove 35s linear infinite;
+opacity:0.9;
+}
+
+@keyframes cloudMove{
+from{transform:translateX(0)}
+to{transform:translateX(140vw)}
+}
+
+/* LIGHTNING */
+
+.flash{
+position:absolute;
+width:100%;
+height:100%;
+background:white;
+opacity:0;
+animation:lightning 6s infinite;
+}
+
+@keyframes lightning{
+0%{opacity:0}
+48%{opacity:0}
+50%{opacity:0.8}
+52%{opacity:0}
+}
+
+/* RAINBOW */
+
+.rainbow{
+position:absolute;
+bottom:40px;
+font-size:100px;
+}
+
+/* SUN */
+
+.sun{
+position:absolute;
+top:60px;
+right:80px;
+font-size:90px;
+}
+
+/* BIRD */
+
+.bird{
+position:absolute;
+font-size:30px;
+animation:birdFly 18s linear infinite;
+}
+
+@keyframes birdFly{
+from{left:-50px;top:200px;}
+to{left:110vw;top:120px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PIN PAGE -->
+
+<div id="pinPage">
+
+<h1 class="text-3xl mb-2">🔐 Secret Code</h1>
+
+<p>Clue: tanggal pertama kita bertemu ❤️</p>
+
+<div id="display" class="pinDisplay">______</div>
+
+<div class="keypad">
+
+<div class="key" onclick="press(1)">1<span>❤️</span></div>
+<div class="key" onclick="press(2)">2<span>❤️</span></div>
+<div class="key" onclick="press(3)">3<span>❤️</span></div>
+
+<div class="key" onclick="press(4)">4<span>❤️</span></div>
+<div class="key" onclick="press(5)">5<span>❤️</span></div>
+<div class="key" onclick="press(6)">6<span>❤️</span></div>
+
+<div class="key" onclick="press(7)">7<span>❤️</span></div>
+<div class="key" onclick="press(8)">8<span>❤️</span></div>
+<div class="key" onclick="press(9)">9<span>❤️</span></div>
+
+<div class="key" onclick="clearPin()">⌫</div>
+<div class="key" onclick="press(0)">0<span>❤️</span></div>
+<div class="key" onclick="checkPin()">OK</div>
+
+</div>
+
+</div>
+
+
+<!-- SLIDER -->
+
+<div id="slider">
+
+<!-- PAGE 1 -->
+
+<div class="page" style="background-image:url('zfoto1.jpeg')">
+
+<div class="card">
+Happy Birthday ❤️
+
+Terima kasih sudah hadir di hidupku.  
+Semoga semua harimu dipenuhi kebahagiaan.
+</div>
+
+<div class="cloud">☁️</div>
+<div class="flash"></div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" style="background-image:url('zfoto2.jpeg')">
+
+<div class="card">
+Bersamamu adalah hal terbaik  
+yang pernah terjadi dalam hidupku.
+
+Semoga kita selalu bersama  
+melewati hujan dan pelangi kehidupan 🌈
+</div>
+
+<div class="rainbow">🌈</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" style="background-image:url('zfoto3.jpeg')">
+
+<div class="card">
+Aku sayang kamu ❤️
+
+Semoga tahun ini membawa  
+banyak kebahagiaan untukmu.
+</div>
+
+<div class="sun">☀</div>
+<div class="bird">🕊</div>
+
+</div>
+
+</div>
+
+
+<audio id="music" loop>
+<source src="risk-it-all.mp3">
+</audio>
+
+<script>
+
+/* PIN */
+
+let pin=""
+const correct="160725"
+
+function press(n){
+pin+=n
+update()
+}
+
+function clearPin(){
+pin=pin.slice(0,-1)
+update()
+}
+
+function update(){
+document.getElementById("display").innerText="*".repeat(pin.length)
+}
+
+function checkPin(){
+
+if(pin===correct){
+
+document.getElementById("pinPage").style.display="none"
+
+document.getElementById("music").play()
+
+startRain()
+
+}else{
+
+alert("Ingat tanggal pertama kita bertemu 😉")
+
+pin=""
+update()
+
+}
+
+}
+
+/* SLIDE CONTROL */
+
+let page=0
+
+function updateSlide(){
+
+document.getElementById("slider").style.transform=
+"translateX(-"+(page*100)+"vw)"
+
+if(page==0) startRain()
+if(page==1) stopRain()
+if(page==2) startSunny()
+
+}
+
+/* SWIPE */
+
+let startX=0
+
+document.addEventListener("touchstart",e=>{
+startX=e.touches[0].clientX
+})
+
+document.addEventListener("touchend",e=>{
+
+let endX=e.changedTouches[0].clientX
+
+if(startX-endX>50){
+if(page<2){page++;updateSlide()}
+}
+
+if(endX-startX>50){
+if(page>0){page--;updateSlide()}
+}
+
+})
+
+/* RAIN */
+
+function startRain(){
+
+document.querySelectorAll(".rain").forEach(e=>e.remove())
+
+for(let i=0;i<120;i++){
+
+let rain=document.createElement("div")
+
+rain.className="rain"
+
+rain.style.left=Math.random()*100+"vw"
+rain.style.top=Math.random()*-100+"px"
+
+document.body.appendChild(rain)
+
+}
+
+}
+
+function stopRain(){
+document.querySelectorAll(".rain").forEach(e=>e.remove())
+}
+
+/* SUNNY */
+
+function startSunny(){
+
+stopRain()
+
+confetti({
+particleCount:200,
+spread:120,
+origin:{y:0}
+})
+
+}
+
+</script>
+
+</body>
+</html>
